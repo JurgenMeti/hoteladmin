@@ -15,7 +15,29 @@ export function formatDateRange(start: string, end: string): string {
 
 export function isBookedToday(bookings: Booking[]): boolean {
   const today = new Date().toISOString().slice(0, 10);
+  return isBookedOnDate(bookings, today);
+}
+
+export function isBookedOnDate(bookings: Booking[], date: string): boolean {
+  return bookings.some((b) => b.start_date <= date && b.end_date >= date);
+}
+
+export function hasOverlappingBooking(
+  bookings: Booking[],
+  startDate: string,
+  endDate: string
+): boolean {
   return bookings.some(
-    (b) => b.start_date <= today && b.end_date >= today
+    (b) => b.start_date <= endDate && b.end_date >= startDate
+  );
+}
+
+export function getConflictingBookings(
+  bookings: Booking[],
+  startDate: string,
+  endDate: string
+): Booking[] {
+  return bookings.filter(
+    (b) => b.start_date <= endDate && b.end_date >= startDate
   );
 }

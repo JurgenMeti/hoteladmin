@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import type { RoomWithBookings } from "@/lib/types";
 import AddRoomForm from "./AddRoomForm";
+import AvailabilityChecker from "./AvailabilityChecker";
 import RoomCard from "./RoomCard";
 
 export default function Dashboard() {
@@ -75,6 +76,10 @@ export default function Dashboard() {
       </header>
 
       <main className="mx-auto max-w-3xl space-y-6 px-4 py-8">
+        {!loading && !error && (
+          <AvailabilityChecker rooms={rooms} />
+        )}
+
         <section>
           <h2 className="mb-3 text-sm font-medium text-slate-700">Add a room</h2>
           <AddRoomForm onAdded={fetchRooms} />
